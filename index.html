@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Hubungkan ke CSS terpisah -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Canvas Partikel Global -->
+  <canvas id="particle-canvas"></canvas>
+  <!-- Overlay Bunga & Hati -->
+  <div id="bloom-overlay"></div>
+
+  <!-- =========================
+       BAGIAN 1: COUNTDOWN
+  ========================== -->
+  <section id="section-countdown" class="screen-section">
+    <p class="eyebrow">Menuju Hari Spesial</p>
+    <h1 class="countdown-title" id="cd-heading">Hitung Mundur Ulang Tahun</h1>
+
+    <div class="countdown-grid">
+      <div class="time-box">
+        <div class="time-num" id="cd-days">00</div>
+        <div class="time-label">Hari</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="cd-hours">00</div>
+        <div class="time-label">Jam</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="cd-minutes">00</div>
+        <div class="time-label">Menit</div>
+      </div>
+      <div class="time-box">
+        <div class="time-num" id="cd-seconds">00</div>
+        <div class="time-label">Detik</div>
+      </div>
+    </div>
+
+    <p class="countdown-note" id="cd-note">Sebuah kejutan kecil sedang menunggumu.</p>
+    <button class="btn-soft" id="btn-to-pin">Lanjut ke Kejutan</button>
+  </section>
+
+  <!-- =========================
+       BAGIAN 2: PIN LOCK
+  ========================== -->
+  <section id="section-pin" class="screen-section hidden">
+    <div class="pin-card fade-in">
+      <h2 class="pin-title" id="pin-title">Untuk Gulaaa, Cintaku</h2>
+      <p class="pin-subtitle">Masukkan kode rahasia</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="keypad">
+        <button class="key-btn" data-num="1">1</button>
+        <button class="key-btn" data-num="2">2</button>
+        <button class="key-btn" data-num="3">3</button>
+        <button class="key-btn" data-num="4">4</button>
+        <button class="key-btn" data-num="5">5</button>
+        <button class="key-btn" data-num="6">6</button>
+        <button class="key-btn" data-num="7">7</button>
+        <button class="key-btn" data-num="8">8</button>
+        <button class="key-btn" data-num="9">9</button>
+        <button class="key-btn action" id="pin-clear">Hapus</button>
+        <button class="key-btn" data-num="0">0</button>
+        <button class="key-btn action" id="pin-del">⌫</button>
+      </div>
+
+      <p class="pin-error" id="pin-error"></p>
+    </div>
+  </section>
+
+  <!-- =========================
+       BAGIAN 3: KOTAK KADO
+  ========================== -->
+  <section id="section-gift" class="screen-section hidden">
+    <p class="gift-instruction">Ketuk kotak kado untuk membukanya</p>
+    <div class="gift-box-wrapper" id="gift-box">
+      <div class="gift-lid">
+        <div class="gift-bow">
+          <div class="bow-loop"></div>
+          <div class="bow-loop right"></div>
+        </div>
+      </div>
+      <div class="gift-body"></div>
+    </div>
+  </section>
+
+  <!-- =========================
+       BAGIAN 4: HALAMAN UTAMA
+  ========================== -->
+  <main id="main-content" class="hidden">
+
+    <!-- 1. Happy Birthday Bertumpuk + Kue -->
+    <section class="content-block fade-in">
+      <p class="hero-eyebrow">YOUR SPECIAL DAY</p>
+      <div class="stacked-title">
+        <span class="word-happy">Happy</span>
+        <span class="word-birthday">Birthday</span>
+        <span class="word-name" id="hero-name">Gulaaa</span>
+      </div>
+
+      <p class="cake-hint" id="cake-hint">Klik api pada ketiga lilin untuk meniupnya ✨</p>
+
+      <div class="cake-container" id="cake-container">
+        <div class="candles-row">
+          <div class="candle"><div class="flame" data-candle="1"></div></div>
+          <div class="candle"><div class="flame" data-candle="2"></div></div>
+          <div class="candle"><div class="flame" data-candle="3"></div></div>
+        </div>
+        <div class="cake-top-tier"><div class="icing"></div></div>
+        <div class="cake-bottom-tier"><div class="icing"></div></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p class="after-cake-text" id="after-cake-text">Happy birthday gulaaa yang paling istimewa</p>
+    </section>
+
+    <!-- 2. Surat -->
+    <section class="content-block">
+      <p class="eyebrow">A LETTER FOR YOU</p>
+      <div class="letter-card">
+        <p class="letter-date" id="letter-date">31 Desember</p>
+        <h3 class="letter-heading" id="letter-heading">Gulaaa tersayang 🌸</h3>
+        <p class="letter-body" id="letter-body"></p>
+      </div>
+    </section>
+
+    <!-- 3. Digital Bouquet -->
+    <section class="content-block">
+      <h2 class="section-stylish-title">Digital Bouquet</h2>
+      <p class="section-sub">setiap bunga menyimpan pesan kecil untukmu</p>
+
+      <div class="bouquet-stage">
+        <div class="flowers-cluster">
+          <button class="bouquet-flower f1" data-idx="0" aria-label="Bunga 1">🌷</button>
+          <button class="bouquet-flower f2" data-idx="1" aria-label="Bunga 2">🌹</button>
+          <button class="bouquet-flower f3" data-idx="2" aria-label="Bunga 3">🌸</button>
+          <button class="bouquet-flower f4" data-idx="3" aria-label="Bunga 4">🌼</button>
+          <button class="bouquet-flower f5" data-idx="4" aria-label="Bunga 5">🌺</button>
+        </div>
+        <div class="pot-rim"></div>
+        <div class="pot-wrapper"></div>
+      </div>
+
+      <div class="bouquet-message-box" id="bouquet-msg">
+        Klik salah satu bunga di atas untuk membuka pesannya...
+      </div>
+    </section>
+
+    <!-- 4. Our Photo Memories -->
+    <section class="content-block">
+      <h2 class="section-stylish-title">Our Photo Memories</h2>
+      <p class="section-sub">Ketuk foto untuk memperbesar dan membaca kenangannya</p>
+
+      <div class="memories-grid" id="memories-grid"></div>
+
+      <div class="video-card">
+        <video id="memory-video" controls playsinline>
+          <source id="memory-video-src" src="" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video.
+        </video>
+      </div>
+    </section>
+
+    <!-- 5. Toples Birthday Wishes -->
+    <section class="content-block">
+      <h2 class="section-stylish-title">Birthday Wishes</h2>
+      <p class="section-sub">kocok toples dan ambil sebuah wishes</p>
+
+      <div class="jar-stage">
+        <div class="jar-svg-wrap" id="wish-jar">
+          <svg width="160" height="200" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="14" width="76" height="18" rx="6" fill="#C9A461"/>
+            <rect x="48" y="32" width="64" height="12" rx="3" fill="#E6C98A"/>
+            <path d="M44 44 C30 56, 22 72, 22 96 L22 162 C22 178, 34 188, 50 188 L110 188 C126 188, 138 178, 138 162 L138 96 C138 72, 130 56, 116 44 Z" fill="rgba(255,255,255,0.72)" stroke="#C97B84" stroke-width="3"/>
+            <rect x="38" y="142" width="34" height="14" rx="5" transform="rotate(-12 38 142)" fill="#F7D6DA" stroke="#C97B84" stroke-width="1.5"/>
+            <rect x="78" y="148" width="36" height="14" rx="5" transform="rotate(10 78 148)" fill="#E8EFE9" stroke="#8DA392" stroke-width="1.5"/>
+            <rect x="52" y="122" width="36" height="14" rx="5" transform="rotate(18 52 122)" fill="#F5E6C8" stroke="#C9A461" stroke-width="1.5"/>
+            <rect x="82" y="118" width="32" height="14" rx="5" transform="rotate(-20 82 118)" fill="#F7D6DA" stroke="#C97B84" stroke-width="1.5"/>
+            <rect x="56" y="156" width="38" height="14" rx="5" transform="rotate(-4 56 156)" fill="#FFFDFB" stroke="#C9A461" stroke-width="1.5"/>
+            <path d="M36 86 C36 112, 36 138, 36 156" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <button class="btn-soft" id="btn-shake-jar">Kocok toples</button>
+        <div class="wish-display" id="wish-display">
+          Tekan tombol di atas untuk mengambil satu harapan...
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="footer-block">
+      <div class="footer-flowers">🌸 🌷 🌹</div>
+      <p class="footer-small">with all my heart</p>
+      <div class="footer-thankyou">Thank You</div>
+      <div class="footer-everything">for everything</div>
+      <div class="footer-thankyou">I Love You.</div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Zoom Foto -->
+  <div id="lightbox" class="lightbox hidden">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="Kenangan" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Hubungkan ke JS terpisah -->
+  <script src="script.js"></script>
+</body>
+</html>
